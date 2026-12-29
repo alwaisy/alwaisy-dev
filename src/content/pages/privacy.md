@@ -2,34 +2,70 @@
 title: Privacy Policy
 seo:
   title: Privacy Policy
-  description: Privacy policy and data handling practices for alwaisy.dev.
+  description: What alwaisy.dev records when you visit, how long it is kept, what is public and how to have it deleted.
 ---
 
-**Last updated on October 9, 2026**
+**Last updated on December 29, 2026**
 
-This Privacy Policy explains how alwaisy.dev ("we," "us," or "our"), operated by Awais Alwaisy, collects, uses, and safeguards information when you visit this website. We respect your personal privacy and are committed to maintaining transparent, minimal data practices across our publication.
+alwaisy.dev is run by Awais Alwaisy. There are no accounts and no ads, and I never sell or rent your data. This page says what the site records.
 
-## 1. Information We Collect
+## 1. What is recorded when you visit
 
-alwaisy.dev is primarily an editorial publication and portfolio site covering solo product founders. We do not require account registration, and we never sell, rent, or trade your personal information.
+I run my own analytics on this site. For each page view it stores:
 
-- **Analytics Data:** We use Simple Analytics, a privacy-first analytics provider. Simple Analytics does not use cookies, does not store persistent identifiers, and does not track visitors across websites. All aggregated metrics (page views, referrer sources, device categories) are processed without recording personal data or IP addresses, in full compliance with GDPR, PECR, and CCPA standards.
-- **Direct Correspondence:** If you reach out via email at [hello@alwaisy.dev](mailto:hello@alwaisy.dev) or through our contact form, we collect the email address and message contents you provide solely to read and respond to your inquiry. We do not add your address to unsolicited marketing lists or share it with external vendors.
+- the page address, its title and the time you opened it
+- how long the page was visible
+- the site you came from, if your browser says
+- your country and city, estimated by Cloudflare from your connection
+- your device type and browser
+- a random visitor ID and a session ID
+- a made-up nickname, such as "Library Sue", tied to your visitor ID
 
-## 2. Cookies and Tracking Technologies
+The analytics database does not store your IP address, your name or your email address.
 
-We do not use tracking cookies, advertising pixels, fingerprinting scripts, or cross-site tracking mechanisms. Any local storage used by the website is strictly functional (such as remembering your selected light or dark mode theme preference).
+To count the views shown on an article without counting you twice, the site also keeps a one-way hash of your IP address, browser, the date and the page. It is deleted after 24 hours.
 
-## 3. Third-Party Services and Infrastructure
+## 2. Cookies and browser storage
 
-Our site is hosted on Cloudflare Workers and Pages infrastructure to deliver fast, secure static assets globally. Cloudflare may process network-level connection data (such as IP addresses and request headers) strictly for DDoS mitigation, security screening, and edge caching purposes.
+The site uses first-party cookies and local storage. No advertising or cross-site tracking cookies are used.
 
-Our website contains external links to third-party services and social platforms including LinkedIn, GitHub, X (Twitter), and featured products. We are not responsible for the privacy policies, content, or practices of external websites. We encourage you to review their respective privacy notices when visiting them.
+| Name | Where | Purpose | Lasts |
+| --- | --- | --- | --- |
+| `mid_v_id` | Cookie and local storage | Recognises a returning visitor | 1 year after your last visit in the cookie. In local storage, until you delete it |
+| `mid_s_id` | Cookie | Groups the pages of one visit | 30 minutes after your last activity |
+| `vwd_…` | Cookie | Stops one article being counted twice | 24 hours |
+| `mid_step_order` | Session storage | Keeps the pages of a visit in order | Until you close the tab |
+| `mid_persona_name`, `mid_persona_color` | Local storage | Shows your own nickname | Until you delete it |
+| `theme` | Local storage | Remembers light or dark mode | Until you delete it |
 
-## 4. Data Retention and Your Rights
+If you delete the site's data in your browser, you get a new visitor ID the next time.
 
-Correspondence data received via email is retained only as long as necessary to answer inquiries or maintain professional records. Under applicable data privacy laws, you have the right to request access to, correction of, or deletion of any personal communications you have sent us. To make a request, contact us directly at [hello@alwaisy.dev](mailto:hello@alwaisy.dev).
+## 3. What is public
 
-## 5. Updates to This Policy
+The [analytics page](/analytics) is open to everyone. It shows totals, and the nickname, country, device type, browser, pages, referrer and time on page of recent visitors. It does not show your city, your visitor ID or your session ID.
 
-We may periodically update this Privacy Policy to reflect modifications to our site features or legal requirements. Updates will be posted on this page with a revised "Last updated" date.
+## 4. AI crawlers
+
+When a known AI company's crawler or agent fetches a page, the site records its name, the page and the time.
+
+## 5. Services that handle data
+
+- **Cloudflare** hosts the site and its databases. It processes connection data, including IP addresses and request headers, to deliver pages, block attacks and keep server logs.
+- **OpenRouter** helps pick the nickname for a new visitor. It receives the page path, the referrer, the device type, the browser and time on page. It does not receive your IP address or visitor ID.
+
+Links to other sites, such as LinkedIn, GitHub and X, follow their own privacy policies.
+
+## 6. Email
+
+If you email [hello@alwaisy.dev](mailto:hello@alwaisy.dev), I keep your address and message to reply to you and for my records.
+
+## 7. How long data is kept, and your choices
+
+Analytics records are not deleted automatically.
+
+- To avoid being counted, turn off JavaScript for this site or block requests to `/api/telemetry/` and `/api/views/`.
+- To see or delete your records, email [hello@alwaisy.dev](mailto:hello@alwaisy.dev) with the nickname shown to you on the [analytics page](/analytics).
+
+## 8. Changes
+
+If what the site records changes, this page changes with it, and so does the date at the top.
