@@ -7,6 +7,7 @@ tags:
   - Validation
   - Strategy
 seo:
+  title: 'Validate Startup Ideas With $0'
   description: "Stop looking for ideas and start looking for pain. A 4-stage playbook for solo founders to validate startup ideas with zero budget using Reddit and real data."
   image:
     src: '/media/blog/idea-validation-playbook/images/cover.png'

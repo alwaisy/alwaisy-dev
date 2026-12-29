@@ -115,3 +115,5 @@ sudo dpkg -i virtualbox-7.0_7.0.18-162988\~Ubuntu\~noble_amd64.deb
 That covers the full installation of Oracle VM VirtualBox on Ubuntu 24.04. If you hit any errors during the `dpkg` step, ensure that all peer dependencies were installed properly or run `sudo apt --fix-broken install` to resolve missing libraries.
 
 I ran into a few snags with missing packages during my initial setup and had to clean them up before getting it to run smoothly. Following these steps will save you that trial and error.
+
+For apt, Snap and Flatpak, see [how to install software on Ubuntu](/blog/install-software-ubuntu/).

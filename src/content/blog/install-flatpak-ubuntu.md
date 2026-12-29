@@ -98,3 +98,5 @@ Watch the complete installation process:
     Your browser does not support the video tag.
   </video>
 </div>
+
+For the other ways to install apps, see [how to install software on Ubuntu](/blog/install-software-ubuntu/).

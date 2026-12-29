@@ -348,3 +348,5 @@ Same hope.
 But this time, it's for something I'm building myself.
 
 And that makes all the difference.
+
+If you want to wire Polar into your own app, I wrote a [step-by-step guide to Polar with Nuxt](/blog/polar-nuxt-2026/).

@@ -87,7 +87,7 @@ sudo snap install vault
 
 ## Using Flatpak
 
-Make sure have installed the Flatpak on your system. You can find a detailed guide in my previous article.
+Make sure have installed the Flatpak on your system. You can find a detailed guide in [how to install Flatpak on Ubuntu](/blog/install-flatpak-ubuntu/).
 
 For example, I have to install GIMP, I can use the following command;
 
@@ -226,3 +226,5 @@ Which method should you pick? It depends on the application and what you are com
 - Manual installation (`dpkg` or `tar.gz`) gives you full control, but requires handling dependencies and desktop launcher shortcuts manually.
 
 I tend to reach for `apt` and `dpkg` first. Whichever route you take, Ubuntu gives you plenty of flexibility to manage your workstation.
+
+For a full `.deb` walkthrough, see [how to install VirtualBox on Ubuntu](/blog/install-virtualbox-ubuntu/).

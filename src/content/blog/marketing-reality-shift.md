@@ -7,6 +7,7 @@ tags:
   - Startups
   - AI Search
 seo:
+  title: 'Startup Marketing in the AI Search Era'
   description: "Why your marketing isn't working. A shift from 'selling features' to 'solving problems' for solo founders who want to build a sustainable product business."
   image:
     src: '/media/blog/marketing-reality-shift/images/cover.png'
