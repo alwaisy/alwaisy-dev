@@ -1,4 +1,8 @@
 /**
+ * A visitor keeps one ID, and so one nickname, until they delete the site's data. It is held twice:
+ * in a cookie that the server also sets (browsers cut short the ones that scripts set) and in
+ * localStorage. Either one brings back the other.
+ *
  * Page views and time on page. A view counts once a person shows up: a scroll, a key, a tap,
  * or three seconds with the page visible. Time counts only while the page is visible.
  */
@@ -47,7 +51,8 @@ let firstPage = true;
 
 function send(type: 'pageview' | 'dwell', dwellTimeSeconds = 0) {
     if (!page) return;
-    const visitorId = getCookie(COOKIE_VISITOR) || crypto.randomUUID();
+    const visitorId = getCookie(COOKIE_VISITOR) || localStorage.getItem(COOKIE_VISITOR) || crypto.randomUUID();
+    localStorage.setItem(COOKIE_VISITOR, visitorId);
     setCookie(COOKIE_VISITOR, visitorId, VISITOR_TTL_SECONDS);
     let sessionId = getCookie(COOKIE_SESSION);
     if (!sessionId) {

@@ -66,6 +66,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
             });
         }
 
+        // Set by the server, the cookie lasts the full year. (The ID is checked above: safe in a header.)
+        const headers = {
+            'Content-Type': 'application/json',
+            'Set-Cookie': `mid_v_id=${visitorId}; Path=/; Max-Age=31536000; SameSite=Lax${new URL(request.url).protocol === 'https:' ? '; Secure' : ''}`
+        };
+
         // Extract Edge metadata from Cloudflare
         const cf = (request as Request & { cf?: IncomingRequestCfProperties }).cf;
         const country = cf?.country || '';
@@ -110,7 +116,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
                     .bind(dwellTime, visitorId, sessionId, `/${path}`),
                 db.prepare('UPDATE visitors SET last_seen = ? WHERE id = ?').bind(now, visitorId)
             ]);
-            return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
         }
 
         // Check if THIS visitor already has an assigned persona
@@ -227,10 +233,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
             .bind(visitorId, sessionId, `/${path}`, title, referrer, stepOrder, now, country, city, device, browser)
             .run();
 
-        return new Response(JSON.stringify({ ok: true, persona: finalPersona }), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' }
-        });
+        return new Response(JSON.stringify({ ok: true, persona: finalPersona }), { status: 200, headers });
     } catch (err) {
         console.error('beacon', err);
         return new Response(JSON.stringify({ ok: false, error: 'server_error' }), {
