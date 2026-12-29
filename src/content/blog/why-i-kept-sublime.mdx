@@ -16,7 +16,7 @@ seo:
 
 import GitHubLink from '../../components/github-link.astro';
 
-The last build of my Linux port of Kiri could open a five-million-line log, run a shell script, and show a web page beside the code that made it. Six Rust tests passed. The whole thing fit in an 81 MB AppImage.
+The last build of my Linux port of Kiri could open a five-million-line log, run a shell script, and show a web page beside the code that made it. Six Rust tests passed. The whole thing fit in an 81 MB AppImage. I got from the GitHub link to that build in about three hours and 41 minutes.
 
 Sublime was still better for me. I asked the agent to delete the project.
 
@@ -38,7 +38,7 @@ The Mac interface was a separate job. We made an HTML mockup, and once I could c
 
 I told the agent to pick the stack. I cared about how it ran, and I wanted something I could launch. It picked <mark>Tauri</mark>, Rust, and TypeScript with CodeMirror. Rust handled files and search. CodeMirror handled editing.
 
-The first build took long enough that I stopped to ask why we were using Docker. My machine already had the tools. The older Ubuntu container had a purpose for packaging a release, but we'd brought it into the experiment before checking what was already installed.
+The first build took long enough that I stopped to ask why we were using Docker. My machine already had the tools. The older Ubuntu container had a purpose for packaging a release, but we'd brought it into the experiment before checking what was already installed. From the first Linux checks through the final build, the agent handled 28 runs and used about 26.8 million tokens, almost all cached input. That came to an estimated $11.32.
 
 ![The first Linux AppImage showing a split Markdown editor and preview.](/media/blog/i-ported-kiri-and-kept-sublime/images/first-appimage-markdown.png)
 
@@ -100,6 +100,6 @@ When I want to change a file, I already know what I'll open. When I want to run 
 
 Putting them in one window sounds convenient. How often was moving between them actually bothering me? I had a better answer to “Can we put a terminal in this?” than to that question.
 
-I'd still do the first experiment. I got to see what a Linux version could look like, and I got to press F5 on something real. I'd stop there long enough to see which editor I reached for the next time I had actual work to do.
+I'd still do the first experiment. I got to see what a Linux version could look like, and I got to press F5 on something real. I'd stop there long enough to see which editor I reached for the next time I had actual work to do. Even this write-up took another hour and 12 minutes from the first draft to the last edit. That was about 9.4 million tokens, mostly cached input, or about $1.32 at standard API rates.
 
 > fuck it. subline is still better. do celanuo. remveo the drieoe.
