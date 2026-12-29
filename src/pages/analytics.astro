@@ -153,7 +153,7 @@ export const prerender = false;
                 <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="font-serif text-lg sm:text-xl font-medium text-main">Traffic Volume</h2>
-                        <p class="text-xs font-mono text-muted mt-0.5">Daily page hits recorded across all routes</p>
+                        <p class="text-xs font-mono text-muted mt-0.5">Page views per day. Hover a bar for the number.</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
@@ -169,6 +169,76 @@ export const prerender = false;
                         <span id="chart-date-start">14 days ago</span>
                         <span id="chart-date-mid">7 days ago</span>
                         <span id="chart-date-end">Today</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Top Pages & Traffic Sources -->
+            <section class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <!-- Top Pages -->
+                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-serif text-lg font-medium text-main">Top Pages</h3>
+                        <span class="text-[11px] font-mono text-muted uppercase">Time · Views</span>
+                    </div>
+                    <div id="top-pages-list" class="space-y-1">
+                        <!-- Populated via script -->
+                    </div>
+                </div>
+
+                <!-- Top Referrers -->
+                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-serif text-lg font-medium text-main">Referral Sources</h3>
+                        <span class="text-[11px] font-mono text-muted uppercase">Hits</span>
+                    </div>
+                    <div id="top-referrers-list" class="space-y-1">
+                        <!-- Populated via script -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI traffic -->
+            <div>
+                <h2 class="font-serif text-xl sm:text-2xl font-medium text-main">AI traffic</h2>
+                <p class="text-xs text-muted font-mono mt-1">Who arrives from AI answers, and which pages AI crawlers fetch.</p>
+            </div>
+            <section class="grid grid-cols-1 gap-6 md:grid-cols-3" aria-label="AI traffic">
+                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
+                    <h3 class="font-serif text-lg font-medium text-main mb-4">Visits from AI answers</h3>
+                    <div id="ai-assistants" class="space-y-1"></div>
+                </div>
+                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
+                    <h3 class="font-serif text-lg font-medium text-main mb-4">AI crawlers</h3>
+                    <div id="ai-crawlers" class="space-y-1"></div>
+                </div>
+                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
+                    <h3 class="font-serif text-lg font-medium text-main mb-4">Pages AI reads</h3>
+                    <div id="ai-pages" class="space-y-1"></div>
+                </div>
+            </section>
+
+            <!-- 5. Geographical & Platform Breakdown -->
+            <section class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <!-- Countries -->
+                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-serif text-lg font-medium text-main">Geography</h3>
+                        <span class="text-[11px] font-mono text-muted uppercase">Sessions</span>
+                    </div>
+                    <div id="countries-list" class="space-y-1">
+                        <!-- Populated via script -->
+                    </div>
+                </div>
+
+                <!-- Devices & Browsers -->
+                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-serif text-lg font-medium text-main">Platforms</h3>
+                        <span class="text-[11px] font-mono text-muted uppercase">Hits</span>
+                    </div>
+                    <div id="devices-list" class="space-y-1">
+                        <!-- Populated via script -->
                     </div>
                 </div>
             </section>
@@ -215,72 +285,6 @@ export const prerender = false;
 
                     <div id="visitors-list" class="divide-y divide-main/10">
                         <!-- Compact interactive rows inserted here -->
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. Top Pages & Traffic Sources -->
-            <section class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <!-- Top Pages -->
-                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-serif text-lg font-medium text-main">Top Pages</h3>
-                        <span class="text-[11px] font-mono text-muted uppercase">Views</span>
-                    </div>
-                    <div id="top-pages-list" class="space-y-1">
-                        <!-- Populated via script -->
-                    </div>
-                </div>
-
-                <!-- Top Referrers -->
-                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-serif text-lg font-medium text-main">Referral Sources</h3>
-                        <span class="text-[11px] font-mono text-muted uppercase">Hits</span>
-                    </div>
-                    <div id="top-referrers-list" class="space-y-1">
-                        <!-- Populated via script -->
-                    </div>
-                </div>
-            </section>
-
-            <!-- AI traffic -->
-            <section class="grid grid-cols-1 gap-6 md:grid-cols-3" aria-label="AI traffic">
-                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
-                    <h3 class="font-serif text-lg font-medium text-main mb-4">Visits from AI answers</h3>
-                    <div id="ai-assistants" class="space-y-1"></div>
-                </div>
-                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
-                    <h3 class="font-serif text-lg font-medium text-main mb-4">AI crawlers</h3>
-                    <div id="ai-crawlers" class="space-y-1"></div>
-                </div>
-                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
-                    <h3 class="font-serif text-lg font-medium text-main mb-4">Pages AI reads</h3>
-                    <div id="ai-pages" class="space-y-1"></div>
-                </div>
-            </section>
-
-            <!-- 5. Geographical & Platform Breakdown -->
-            <section class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <!-- Countries -->
-                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-serif text-lg font-medium text-main">Geography</h3>
-                        <span class="text-[11px] font-mono text-muted uppercase">Sessions</span>
-                    </div>
-                    <div id="countries-list" class="space-y-1">
-                        <!-- Populated via script -->
-                    </div>
-                </div>
-
-                <!-- Devices & Browsers -->
-                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-serif text-lg font-medium text-main">Platforms</h3>
-                        <span class="text-[11px] font-mono text-muted uppercase">Hits</span>
-                    </div>
-                    <div id="devices-list" class="space-y-1">
-                        <!-- Populated via script -->
                     </div>
                 </div>
             </section>
@@ -625,6 +629,17 @@ export const prerender = false;
             modal.showModal();
         }
 
+        /** A soft bar behind a list row, as long as its share of the largest value. */
+        function fill(row: HTMLElement, value: number, max: number) {
+            const share = Math.round((value / Math.max(max, 1)) * 100);
+            row.style.background = `linear-gradient(to right, rgb(16 185 129 / 0.14) ${share}%, transparent ${share}%)`;
+            row.style.paddingInline = '0.5rem';
+        }
+
+        function duration(seconds: number): string {
+            return seconds >= 60 ? `${Math.floor(seconds / 60)}m ${Math.round(seconds % 60)}s` : `${Math.round(seconds)}s`;
+        }
+
         function renderVisitorsList() {
             const visitorsContainer = document.getElementById('visitors-list');
             if (!visitorsContainer) return;
@@ -825,8 +840,8 @@ export const prerender = false;
                             : 4;
 
                         const barColor = trend.views > 0
-                            ? (isToday ? 'bg-emerald-500' : 'bg-main/40 group-hover:bg-emerald-500')
-                            : 'bg-main/10 group-hover:bg-main/20';
+                            ? (isToday ? 'bg-emerald-500' : 'bg-emerald-500/45 group-hover:bg-emerald-500')
+                            : 'bg-emerald-500/10 group-hover:bg-emerald-500/25';
 
                         const col = document.createElement('div');
                         col.className = 'group relative flex-1 flex flex-col items-center h-full justify-end cursor-pointer';
@@ -845,9 +860,10 @@ export const prerender = false;
                     const startLabel = document.getElementById('chart-date-start');
                     const midLabel = document.getElementById('chart-date-mid');
                     const endLabel = document.getElementById('chart-date-end');
-                    if (startLabel && data.dailyTrends[0]) startLabel.textContent = data.dailyTrends[0].label;
-                    if (midLabel && data.dailyTrends[6]) midLabel.textContent = data.dailyTrends[6].label;
-                    if (endLabel && data.dailyTrends[13]) endLabel.textContent = `${data.dailyTrends[13].label} (Today)`;
+                    const days = data.dailyTrends;
+                    if (startLabel) startLabel.textContent = days[0].label;
+                    if (midLabel) midLabel.textContent = days[Math.floor(days.length / 2)].label;
+                    if (endLabel) endLabel.textContent = `${days[days.length - 1].label} (Today)`;
                 }
 
                 // Update live online count in header pill & section toggle badge
@@ -878,10 +894,13 @@ export const prerender = false;
                             e.preventDefault();
                             openPageModal(page.path);
                         };
+                        const name = page.title?.replace(/ \| Awais Alwaisy$/, '') || page.path;
+                        row.title = page.path;
                         row.innerHTML = `
-                            <span class="text-main group-hover:underline truncate max-w-[220px] sm:max-w-xs">${esc(page.path)}</span>
-                            <span class="text-muted font-mono shrink-0">${page.views.toLocaleString()}</span>
+                            <span class="text-main group-hover:underline truncate min-w-0">${esc(name)}</span>
+                            <span class="text-muted font-mono shrink-0 pl-3">${page.avgDwellSeconds ? `<span class="opacity-60 mr-3">${duration(page.avgDwellSeconds)}</span>` : ''}${page.views.toLocaleString()}</span>
                         `;
+                        fill(row, page.views, maxViews);
                         topPagesContainer.appendChild(row);
                     });
                 }
@@ -900,6 +919,7 @@ export const prerender = false;
                                 <span class="text-main truncate max-w-[200px]">${esc(ref.referrer)}</span>
                                 <span class="text-muted font-mono">${ref.count}</span>
                             `;
+                            fill(row, ref.count, data.topReferrers[0].count);
                             referrersContainer.appendChild(row);
                         });
                     }
@@ -923,6 +943,7 @@ export const prerender = false;
                                 </span>
                                 <span class="text-muted font-mono">${c.count}</span>
                             `;
+                            fill(row, c.count, data.countries[0].count);
                             countriesContainer.appendChild(row);
                         });
                     }
@@ -941,6 +962,7 @@ export const prerender = false;
                                 <span class="text-main">${esc(d.device)}</span>
                                 <span class="text-muted font-mono">${d.count}</span>
                             `;
+                            fill(row, d.count, data.devices[0].count);
                             devicesContainer.appendChild(row);
                         });
                     }
@@ -951,8 +973,9 @@ export const prerender = false;
                 for (const [id, rows] of [['ai-assistants', ai?.assistants], ['ai-crawlers', ai?.crawlers], ['ai-pages', ai?.pages]] as const) {
                     const box = document.getElementById(id);
                     if (!box) continue;
+                    const top = rows?.[0]?.count ?? 1;
                     box.innerHTML = rows?.length
-                        ? rows.map((r) => `<div class="flex justify-between items-center gap-3 text-xs font-mono py-1.5 border-b border-main/10 last:border-b-0"><span class="text-main truncate">${esc(r.name)}</span><span class="text-muted">${esc(r.count)}</span></div>`).join('')
+                        ? rows.map((r) => `<div class="flex justify-between items-center gap-3 text-xs font-mono py-1.5 px-2 border-b border-main/10 last:border-b-0" style="background: linear-gradient(to right, rgb(16 185 129 / 0.14) ${Math.round((r.count / top) * 100)}%, transparent 0)"><span class="text-main truncate">${esc(r.name)}</span><span class="text-muted">${esc(r.count)}</span></div>`).join('')
                         : '<p class="text-xs font-mono text-muted py-2">None recorded yet</p>';
                 }
 

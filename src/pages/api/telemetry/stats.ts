@@ -112,7 +112,6 @@ export const GET: APIRoute = async ({ request, locals }) => {
 
         if (timeframe === 'today') {
             minTime = Math.floor((now + TZ_MS) / 86400000) * 86400000 - TZ_MS;
-            trendDaysCount = 1;
         } else if (timeframe === '7d') {
             minTime = now - (7 * 24 * 60 * 60 * 1000);
             trendDaysCount = 7;
@@ -235,9 +234,7 @@ export const GET: APIRoute = async ({ request, locals }) => {
         }
 
         // 7. Daily Trends (continuous range based on timeframe with 0-filled days)
-        const trendsMinTime = timeframe === 'today'
-            ? minTime
-            : (now - (trendDaysCount * 24 * 60 * 60 * 1000));
+        const trendsMinTime = now - (trendDaysCount * 24 * 60 * 60 * 1000);
 
         const rawTrends = await db.prepare(`
             SELECT 
