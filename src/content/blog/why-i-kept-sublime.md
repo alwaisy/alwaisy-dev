@@ -1,5 +1,5 @@
 ---
-title: "I ported Kiri to Linux. I still use Sublime."
+title: Why I Kept Sublime
 excerpt: "I built a Linux port of Kiri with a terminal and live preview, then went back to Sublime Text."
 publishDate: '2026-12-29'
 tags:
