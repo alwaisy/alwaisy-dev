@@ -2,6 +2,7 @@
 title: Why I Kept Sublime
 excerpt: "I built a Linux port of Kiri with a terminal and live preview, then went back to Sublime Text."
 publishDate: '2026-12-29'
+updatedDate: '2026-12-29'
 tags:
   - Linux
   - Tauri
@@ -33,7 +34,13 @@ I told the agent to pick the stack. I cared about how it ran, and I wanted somet
 
 ## I gave an example and got a roadmap
 
-I'd mentioned that I use Sublime for quick notes. I like being able to type into an untitled tab, close the window, and find the text there later. The port restored unsaved notes after a forced close. That was a good result, and somehow it turned into a discussion about replacing Sublime for my notes.
+I leave Sublime open all day. If I'm in a meeting, that's where the rough notes go. If I'm filling in a form and want to draft an answer first, I type it there. Same for brainstorming, a quick edit, or something I copied and need to paste somewhere for a minute.
+
+I probably have twenty or thirty tabs across two windows right now. A lot of them are untitled. I don't save every scrap, because naming it and picking a folder would interrupt whatever I was doing. I can close the window and come back to the same mess later. Usually that's exactly what I want.
+
+Windows has Notepad, and Linux has its own text editors. I still reach for Sublime out of habit. I've set it up with a simple theme I like, and it feels like my own scratchpad.
+
+The port restored unsaved notes after a forced close. That was a good result, and somehow it turned into a discussion about replacing Sublime for my notes.
 
 I got annoyed. I'd given one example of how I use an editor. Then I asked for the rest of Kiri. Looking at the list cured me of that pretty quickly. Did I want to maintain PDF annotation? A certificate viewer? Office previews? I'd opened the repo because a few things looked handy.
 
