@@ -1,0 +1,32 @@
+---
+import GitHubLink from './github-link.astro';
+
+interface Props {
+    owner: string;
+    repo: string;
+    description?: string;
+}
+
+const { owner, repo, description } = Astro.props;
+const href = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+---
+
+<aside aria-label="GitHub repository" class="github-repo-card">
+    <GitHubLink href={href}>{owner}/{repo}</GitHubLink>
+    {description && <p>{description}</p>}
+</aside>
+
+<style>
+    .github-repo-card {
+        margin-block: 1.5rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--border-main);
+        border-radius: 0.75rem;
+        background: var(--bg-muted);
+        overflow-wrap: anywhere;
+    }
+
+    .github-repo-card p {
+        margin: 0.375rem 0 0;
+    }
+</style>

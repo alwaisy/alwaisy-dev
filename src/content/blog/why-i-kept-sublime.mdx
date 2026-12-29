@@ -14,13 +14,15 @@ seo:
     alt: Kiri on Linux showing a Markdown editor and rendered preview side by side
 ---
 
+import GitHubLink from '../../components/github-link.astro';
+
 The last build of my Linux port of Kiri could open a five-million-line log, run a shell script, and show a web page beside the code that made it. Six Rust tests passed. The whole thing fit in an 81 MB AppImage.
 
 Sublime was still better for me. I asked the agent to delete the project.
 
 ## It started with a GitHub link
 
-[Kiri](https://github.com/ErikHellman/kiri) is a Mac editor that treats the files around your code as worth opening. You can look at a CSV as a table, read a rendered Markdown file, or open a log big enough that you'd think twice before double-clicking it.
+<GitHubLink href="https://github.com/ErikHellman/kiri">Kiri</GitHubLink> is a Mac editor that treats the files around your code as worth opening. You can look at a CSV as a table, read a rendered Markdown file, or open a log big enough that you'd think twice before double-clicking it.
 
 I use Linux, so I sent the repo to a coding agent and asked if it could get anything running.
 
@@ -34,7 +36,7 @@ The Mac interface was a separate job. We made an HTML mockup, and once I could c
 
 ## The first desktop build
 
-I told the agent to pick the stack. I cared about how it ran, and I wanted something I could launch. It picked Tauri, Rust, and TypeScript with CodeMirror. Rust handled files and search. CodeMirror handled editing.
+I told the agent to pick the stack. I cared about how it ran, and I wanted something I could launch. It picked <mark>Tauri</mark>, Rust, and TypeScript with CodeMirror. Rust handled files and search. CodeMirror handled editing.
 
 The first build took long enough that I stopped to ask why we were using Docker. My machine already had the tools. The older Ubuntu container had a purpose for packaging a release, but we'd brought it into the experiment before checking what was already installed.
 
@@ -44,9 +46,11 @@ The first build took long enough that I stopped to ask why we were using Docker.
 
 I leave Sublime open all day. If I need to jot down something in a meeting or draft an answer for a form, I do it there. Same for brainstorming, a quick edit, or something I copied and need to paste somewhere for a minute.
 
-I probably have twenty or thirty tabs across two windows right now. A lot of them are untitled. I don't save every scrap, because naming it and picking a folder would interrupt whatever I was doing. I can close the window and come back to the same mess later. Usually that's exactly what I want.
+I probably have twenty or thirty tabs across two windows right now. A lot of them are untitled. I don't save every scrap, because naming it and picking a folder would interrupt whatever I was doing.
 
-Windows has Notepad, and Linux has its own text editors. I still reach for Sublime out of habit. I've set it up with a simple theme I like, and it feels like my own scratchpad.
+> I can close the window and come back to the same mess later. Usually that's exactly what I want.
+
+Windows has Notepad, and Linux has its own text editors. I still reach for <mark>Sublime</mark> out of habit. I've set it up with a simple theme I like, and it feels like my own scratchpad.
 
 The port restored unsaved notes after a forced close. That was a good result, and somehow it turned into a discussion about replacing Sublime for my notes.
 
@@ -70,7 +74,7 @@ That build worked on a virtual display.
 
 The first Run could echo the command twice even though it executed once. We also never measured how the final build felt to type in on my actual desktop.
 
-The tests told us it could do the new things. I was the one who had to decide if I wanted to spend my day in it.
+> The tests told us it could do the new things. I was the one who had to decide if I wanted to spend my day in it.
 
 ![Screenshots from the final AppImage tests, including running a shell script, the integrated terminal, the HTML file preview, and the localhost preview.](/media/blog/i-ported-kiri-and-kept-sublime/images/final-build-tests.png)
 
@@ -98,4 +102,4 @@ Putting them in one window sounds convenient. How often was moving between them 
 
 I'd still do the first experiment. I got to see what a Linux version could look like, and I got to press F5 on something real. I'd stop there long enough to see which editor I reached for the next time I had actual work to do.
 
-I reached for Sublime.
+> I reached for Sublime.
