@@ -124,12 +124,6 @@ When I want to change a file, I already know what I'll open. When I want to run 
 
 Putting them in one window sounds convenient. How often was moving between them actually bothering me? I had a better answer to “Can we put a terminal in this?” than to that question.
 
-I like the impulse in Zaid Mukaddam's essay about beginning. An afternoon spent trying something can tell you more than another week of thinking about it.
-
-I also kept coming back to Jason Cohen's point about builders. The work we know how to do can keep us busy while the harder question sits there.
-
-For me it was whether the extra convenience would be enough to change a habit I was already happy with. [begin.](https://zaidmukaddam.com/blog/begin) · [The Code is your Enemy](https://longform.asmartbear.com/code-is-your-enemy/)
-
 I'd still do the first experiment. I got to see what a Linux version could look like, and I got to press F5 on something real.
 
 I'd stop there long enough to see which editor I reached for the next time I had actual work to do.
