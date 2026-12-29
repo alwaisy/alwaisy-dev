@@ -4,10 +4,12 @@
 		"global_fetch_strictly_public"
 	],
 	"name": "alwaisy-dev",
-	"main": "@astrojs/cloudflare/entrypoints/server",
+	"main": "./src/worker.ts",
 	"assets": {
 		"directory": "./dist",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		// Pages go through the Worker so that AI crawlers are counted; files do not need to.
+		"run_worker_first": ["/*", "!/_astro/*", "!/media/*"]
 	},
 	"observability": {
 		"enabled": true

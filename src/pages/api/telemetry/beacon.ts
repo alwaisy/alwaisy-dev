@@ -40,18 +40,27 @@ export const POST: APIRoute = async ({ request, locals }) => {
         });
     }
 
+    // Only our own pages may send data.
+    const origin = request.headers.get('origin');
+    if (!origin || new URL(origin).host !== new URL(request.url).host) {
+        return new Response(JSON.stringify({ ok: false, reason: 'foreign_origin' }), { status: 403 });
+    }
+
     try {
         const body: CollectPayload = await request.json();
-        const visitorId = body.visitorId ? String(body.visitorId).trim() : '';
-        const sessionId = body.sessionId ? String(body.sessionId).trim() : '';
-        const path = normalizeSlug(body.path || '/');
-        const title = body.title ? String(body.title).slice(0, 150) : path;
-        const referrer = body.referrer ? String(body.referrer).slice(0, 250) : 'Direct';
-        const stepOrder = typeof body.stepOrder === 'number' ? body.stepOrder : 1;
-        const dwellTime = typeof body.dwellTimeSeconds === 'number' ? body.dwellTimeSeconds : 0;
+        const id = /^[\w-]{8,64}$/;
+        const visitorId = String(body.visitorId || '');
+        const sessionId = String(body.sessionId || '');
+        const path = normalizeSlug(String(body.path || '/'));
+        // Plain text only: what arrives here is shown on a public page.
+        const clean = (value: unknown, limit: number) => String(value || '').replace(/[<>]/g, '').slice(0, limit);
+        const title = clean(body.title, 150) || path;
+        const referrer = clean(body.referrer, 100);
+        const stepOrder = Math.min(Math.max(Math.trunc(Number(body.stepOrder)) || 1, 1), 1000);
+        const dwellTime = Math.min(Math.max(Math.trunc(Number(body.dwellTimeSeconds)) || 0, 0), 1800);
 
-        if (!visitorId || !sessionId) {
-            return new Response(JSON.stringify({ ok: false, error: 'Missing visitorId or sessionId' }), {
+        if (!id.test(visitorId) || !id.test(sessionId) || !/^[\w\-./%]{1,200}$/.test(path)) {
+            return new Response(JSON.stringify({ ok: false, error: 'invalid_payload' }), {
                 status: 400,
                 headers: { 'Content-Type': 'application/json' }
             });
@@ -59,7 +68,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
         // Extract Edge metadata from Cloudflare
         const cf = (request as Request & { cf?: IncomingRequestCfProperties }).cf;
-        const country = cf?.country || 'US';
+        const country = cf?.country || '';
         const city = cf?.city || 'Unknown';
         const ua = request.headers.get('user-agent') || '';
         const { device, browser } = parseDevice(ua);
@@ -88,6 +97,20 @@ export const POST: APIRoute = async ({ request, locals }) => {
                 status: 200,
                 headers: { 'Content-Type': 'application/json' }
             });
+        }
+
+        if (body.type === 'dwell') {
+            await db.batch([
+                db
+                    .prepare(
+                        `UPDATE journeys SET dwell_time_seconds = MAX(dwell_time_seconds, ?)
+                         WHERE id = (SELECT id FROM journeys WHERE visitor_id = ? AND session_id = ? AND path = ?
+                                     ORDER BY created_at DESC LIMIT 1)`
+                    )
+                    .bind(dwellTime, visitorId, sessionId, `/${path}`),
+                db.prepare('UPDATE visitors SET last_seen = ? WHERE id = ?').bind(now, visitorId)
+            ]);
+            return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
         }
 
         // Check if THIS visitor already has an assigned persona
@@ -194,29 +217,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
             }
         }
 
-        // 2. Journey Tracking:
-        // If this is a dwell heartbeat / page unload event, update dwell_time_seconds on the existing step
-        if (body.type === 'dwell') {
-            await db
-                .prepare(`
-                    UPDATE journeys 
-                    SET dwell_time_seconds = MAX(dwell_time_seconds, ?)
-                    WHERE id = (
-                        SELECT id FROM journeys 
-                        WHERE visitor_id = ? AND session_id = ? AND path = ?
-                        ORDER BY created_at DESC 
-                        LIMIT 1
-                    )
-                `)
-                .bind(dwellTime, visitorId, sessionId, `/${path}`)
-                .run();
-
-            return new Response(JSON.stringify({ ok: true, updatedDwell: dwellTime }), {
-                status: 200,
-                headers: { 'Content-Type': 'application/json' }
-            });
-        }
-
         // Otherwise this is a fresh pageview: Insert new Journey Step
         await db
             .prepare(`
@@ -232,7 +232,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
             headers: { 'Content-Type': 'application/json' }
         });
     } catch (err) {
-        return new Response(JSON.stringify({ ok: false, error: err instanceof Error ? err.message : String(err) }), {
+        console.error('beacon', err);
+        return new Response(JSON.stringify({ ok: false, error: 'server_error' }), {
             status: 500,
             headers: { 'Content-Type': 'application/json' }
         });

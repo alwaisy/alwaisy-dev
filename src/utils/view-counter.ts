@@ -1,5 +1,7 @@
 // Human verification and bot protection utilities for page view tracking
 
+import { isHostingNetwork } from './traffic';
+
 export interface VerificationResult {
     isHuman: boolean;
     reason?: string;
@@ -34,7 +36,20 @@ const BOT_UA_PATTERNS = [
     'exabot',
     'facebot',
     'facebookexternalhit',
-    'ia_archiver'
+    'ia_archiver',
+    'phantomjs',
+    'puppeteer',
+    'playwright',
+    'node-fetch',
+    'axios',
+    'go-http',
+    'okhttp',
+    'scrapy',
+    'uptime',
+    'preview',
+    'meta-external',
+    'ahrefs',
+    'semrush'
 ];
 
 /**
@@ -66,6 +81,11 @@ export function verifyHumanRequest(request: Request): VerificationResult {
         if (typeof cf.botManagement?.score === 'number' && cf.botManagement.score < 30) {
             return { isHuman: false, reason: 'cf_bot_score_low' };
         }
+    }
+
+    // Cloud hosting networks: scripts with a browser's User-Agent mostly come from these.
+    if (isHostingNetwork(cf?.asOrganization)) {
+        return { isHuman: false, reason: 'hosting_network' };
     }
 
     // Defense Layer 4: Purpose prefetch header inspection

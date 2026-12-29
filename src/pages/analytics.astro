@@ -29,7 +29,7 @@ export const prerender = false;
                         Open Analytics
                     </h1>
                     <p class="text-muted mt-2 text-sm sm:text-base max-w-xl">
-                        Self-hosted, cookie-less telemetry and transparent visitor journeys on Cloudflare D1.
+                        Self-hosted, first-party telemetry and transparent visitor journeys on Cloudflare D1.
                     </p>
                 </div>
 
@@ -244,6 +244,22 @@ export const prerender = false;
                 </div>
             </section>
 
+            <!-- AI traffic -->
+            <section class="grid grid-cols-1 gap-6 md:grid-cols-3" aria-label="AI traffic">
+                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
+                    <h3 class="font-serif text-lg font-medium text-main mb-4">Visits from AI answers</h3>
+                    <div id="ai-assistants" class="space-y-1"></div>
+                </div>
+                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
+                    <h3 class="font-serif text-lg font-medium text-main mb-4">AI crawlers</h3>
+                    <div id="ai-crawlers" class="space-y-1"></div>
+                </div>
+                <div class="rounded-xl border border-main/15 bg-muted/10 p-5 sm:p-6">
+                    <h3 class="font-serif text-lg font-medium text-main mb-4">Pages AI reads</h3>
+                    <div id="ai-pages" class="space-y-1"></div>
+                </div>
+            </section>
+
             <!-- 5. Geographical & Platform Breakdown -->
             <section class="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <!-- Countries -->
@@ -372,6 +388,8 @@ export const prerender = false;
     </dialog>
 
     <script>
+        import { escapeHtml as esc, publicId } from '../utils/traffic';
+
         interface Step {
             id: number;
             path: string;
@@ -443,7 +461,11 @@ export const prerender = false;
             countries: Array<{ country: string; count: number }>;
             devices: Array<{ device: string; count: number }>;
             dailyTrends: TrendDay[];
+            ai?: Record<'assistants' | 'crawlers' | 'pages', Array<{ name: string; count: number }>>;
         }
+
+        /** This browser's public ID, to mark its own row. */
+        let myPublicId = '';
 
         let allVisitors: Visitor[] = [];
         let activeVisitorsList: RealtimeVisitor[] = [];
@@ -489,7 +511,7 @@ export const prerender = false;
             const modal = document.getElementById('journey-modal') as HTMLDialogElement | null;
             if (!modal) return;
 
-            const myVisitorId = localStorage.getItem('mid_v_id');
+            const myVisitorId = myPublicId;
             const isMe = myVisitorId && visitor.id === myVisitorId;
 
             const nameEl = document.getElementById('modal-visitor-name');
@@ -514,7 +536,7 @@ export const prerender = false;
             }
             if (locEl) {
                 const flagHtml = renderFlag(visitor.lastCountry);
-                locEl.innerHTML = `${flagHtml ? flagHtml + ' ' : ''}<span>${visitor.lastCountry || 'Unknown'}</span>`;
+                locEl.innerHTML = `${flagHtml ? flagHtml + ' ' : ''}<span>${esc(visitor.lastCountry || 'Unknown')}</span>`;
             }
             if (devEl) devEl.textContent = `💻 ${visitor.lastDevice || 'Desktop'}`;
             if (browserEl) browserEl.textContent = `🌐 ${visitor.lastBrowser || 'Web'}`;
@@ -530,8 +552,8 @@ export const prerender = false;
                         stepRow.innerHTML = `
                             <div class="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full border border-main bg-main"></div>
                             <div>
-                                <span class="font-mono font-medium text-main">${step.path}</span>
-                                ${step.title && step.title !== step.path ? `<p class="text-[11px] text-muted truncate max-w-xs">${step.title}</p>` : ''}
+                                <span class="font-mono font-medium text-main">${esc(step.path)}</span>
+                                ${step.title && step.title !== step.path ? `<p class="text-[11px] text-muted truncate max-w-xs">${esc(step.title)}</p>` : ''}
                             </div>
                             <div class="text-right font-mono text-[11px] text-muted whitespace-nowrap">
                                 <span>${step.dwellTimeSeconds > 0 ? `${step.dwellTimeSeconds}s` : 'entry'}</span>
@@ -573,7 +595,7 @@ export const prerender = false;
             if (visitorsEl) {
                 visitorsEl.innerHTML = '';
                 const visitorsOnPage = allVisitors.filter(v => 
-                    v.journey && v.journey.some(step => step.path === pagePath || step.path === `/${pagePath}` || `/${step.path}` === pagePath)
+                    v.journey && v.journey.some(step => step.path === pagePath || step.path === `/${pagePath}` || `/${esc(step.path)}` === pagePath)
                 );
 
                 if (visitorsOnPage.length === 0) {
@@ -590,8 +612,8 @@ export const prerender = false;
                         const flagHtml = renderFlag(v.lastCountry);
                         row.innerHTML = `
                             <div class="flex items-center gap-2 truncate">
-                                <span class="font-medium text-main truncate">${v.personaName}</span>
-                                <span class="text-muted text-[11px] flex items-center gap-1">${flagHtml} ${v.lastCountry || 'Unknown'}</span>
+                                <span class="font-medium text-main truncate">${esc(v.personaName)}</span>
+                                <span class="text-muted text-[11px] flex items-center gap-1">${flagHtml} ${esc(v.lastCountry || 'Unknown')}</span>
                             </div>
                             <span class="text-[11px] text-muted shrink-0">${formatTimeAgo(v.lastSeen)}</span>
                         `;
@@ -607,7 +629,7 @@ export const prerender = false;
             const visitorsContainer = document.getElementById('visitors-list');
             if (!visitorsContainer) return;
 
-            const myVisitorId = localStorage.getItem('mid_v_id');
+            const myVisitorId = myPublicId;
             const activeIdMap = new Map<string, RealtimeVisitor>();
             activeVisitorsList.forEach(av => activeIdMap.set(av.id, av));
 
@@ -658,7 +680,7 @@ export const prerender = false;
                     <div class="sm:col-span-4 flex items-center gap-2.5 min-w-0">
                         <div class="relative shrink-0">
                             <div class="w-7 h-7 rounded-full bg-main/10 border border-main/15 flex items-center justify-center font-mono text-xs font-semibold text-main">
-                                ${initials}
+                                ${esc(initials)}
                             </div>
                             ${isLive ? `
                                 <span class="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
@@ -669,25 +691,25 @@ export const prerender = false;
                         </div>
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="font-medium text-sm text-main truncate max-w-full">${v.personaName}</span>
+                                <span class="font-medium text-sm text-main truncate max-w-full">${esc(v.personaName)}</span>
                                 ${isMe ? '<span class="rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-mono text-[9px] px-1.5 py-0.2 font-bold shrink-0">YOU</span>' : ''}
                                 ${isLive ? '<span class="rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[9px] px-1.5 py-0.2 font-semibold shrink-0">LIVE</span>' : ''}
                             </div>
                             <span class="text-[11px] text-muted font-mono sm:hidden flex items-center gap-1.5 mt-0.5">
-                                ${flagHtml} <span>${v.lastCountry || 'Unknown'} · ${v.lastDevice || 'Desktop'}</span>
+                                ${flagHtml} <span>${esc(v.lastCountry || 'Unknown')} · ${esc(v.lastDevice || 'Desktop')}</span>
                             </span>
                         </div>
                     </div>
 
                     <div class="sm:col-span-3 flex items-center min-w-0">
-                        <span class="font-mono text-xs ${isLive ? 'text-emerald-700 dark:text-emerald-300 font-medium' : 'text-muted'} truncate max-w-full" title="${currentRoute}">
-                            ${currentRoute}
+                        <span class="font-mono text-xs ${isLive ? 'text-emerald-700 dark:text-emerald-300 font-medium' : 'text-muted'} truncate max-w-full" title="${esc(currentRoute)}">
+                            ${esc(currentRoute)}
                             ${!isLive && v.journey && v.journey.length > 1 ? `<span class="text-[10px] text-muted/70 ml-1">(+${v.journey.length - 1} more)</span>` : ''}
                         </span>
                     </div>
 
                     <div class="hidden sm:flex sm:col-span-3 items-center text-xs font-mono text-muted gap-1.5 min-w-0">
-                        ${flagHtml} <span class="truncate">${v.lastCountry || 'Unknown'} · ${v.lastDevice || 'Desktop'}</span>
+                        ${flagHtml} <span class="truncate">${esc(v.lastCountry || 'Unknown')} · ${esc(v.lastDevice || 'Desktop')}</span>
                     </div>
 
                     <div class="sm:col-span-2 flex items-center justify-between sm:justify-end gap-2 text-xs font-mono text-muted whitespace-nowrap">
@@ -730,6 +752,8 @@ export const prerender = false;
 
         async function loadAnalyticsDashboard(timeframe = currentTimeframe, forceRefresh = false) {
             updateMyPersonaPill();
+            const cookie = document.cookie.match(/(?:^|; )mid_v_id=([^;]*)/);
+            if (cookie) myPublicId = await publicId(decodeURIComponent(cookie[1]));
 
             const refreshBtn = document.getElementById('manual-refresh-btn') as HTMLButtonElement | null;
             const refreshSpinner = document.getElementById('refresh-spinner');
@@ -846,7 +870,7 @@ export const prerender = false;
                     const maxViews = Math.max(...(data.topPages.map(p => p.views)), 1);
                     data.topPages.forEach(page => {
                         const row = document.createElement('a');
-                        const targetHref = page.path.startsWith('/') ? page.path : `/${page.path}`;
+                        const targetHref = page.path.startsWith('/') ? page.path : `/${esc(page.path)}`;
                         row.href = targetHref;
                         row.className = 'flex justify-between items-center text-xs font-mono py-1.5 border-b border-main/10 last:border-b-0 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors group cursor-pointer no-underline';
                         row.onclick = (e) => {
@@ -855,7 +879,7 @@ export const prerender = false;
                             openPageModal(page.path);
                         };
                         row.innerHTML = `
-                            <span class="text-main group-hover:underline truncate max-w-[220px] sm:max-w-xs">${page.path}</span>
+                            <span class="text-main group-hover:underline truncate max-w-[220px] sm:max-w-xs">${esc(page.path)}</span>
                             <span class="text-muted font-mono shrink-0">${page.views.toLocaleString()}</span>
                         `;
                         topPagesContainer.appendChild(row);
@@ -873,7 +897,7 @@ export const prerender = false;
                             const row = document.createElement('div');
                             row.className = 'flex justify-between items-center text-xs font-mono py-1.5 border-b border-main/10 last:border-b-0';
                             row.innerHTML = `
-                                <span class="text-main truncate max-w-[200px]">${ref.referrer}</span>
+                                <span class="text-main truncate max-w-[200px]">${esc(ref.referrer)}</span>
                                 <span class="text-muted font-mono">${ref.count}</span>
                             `;
                             referrersContainer.appendChild(row);
@@ -895,7 +919,7 @@ export const prerender = false;
                             row.innerHTML = `
                                 <span class="text-main flex items-center gap-2">
                                     ${flagHtml}
-                                    <span>${c.country}</span>
+                                    <span>${esc(c.country)}</span>
                                 </span>
                                 <span class="text-muted font-mono">${c.count}</span>
                             `;
@@ -914,12 +938,22 @@ export const prerender = false;
                             const row = document.createElement('div');
                             row.className = 'flex justify-between items-center text-xs font-mono py-1.5 border-b border-main/10 last:border-b-0';
                             row.innerHTML = `
-                                <span class="text-main">${d.device}</span>
+                                <span class="text-main">${esc(d.device)}</span>
                                 <span class="text-muted font-mono">${d.count}</span>
                             `;
                             devicesContainer.appendChild(row);
                         });
                     }
+                }
+
+                // AI traffic
+                const ai = data.ai;
+                for (const [id, rows] of [['ai-assistants', ai?.assistants], ['ai-crawlers', ai?.crawlers], ['ai-pages', ai?.pages]] as const) {
+                    const box = document.getElementById(id);
+                    if (!box) continue;
+                    box.innerHTML = rows?.length
+                        ? rows.map((r) => `<div class="flex justify-between items-center gap-3 text-xs font-mono py-1.5 border-b border-main/10 last:border-b-0"><span class="text-main truncate">${esc(r.name)}</span><span class="text-muted">${esc(r.count)}</span></div>`).join('')
+                        : '<p class="text-xs font-mono text-muted py-2">None recorded yet</p>';
                 }
 
                 // Show Content
