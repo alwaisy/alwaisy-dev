@@ -1,7 +1,11 @@
 /sitemap.xml /sitemap-index.xml 301
 
-/blog/why-i-kept-sublime /blog/i-ported-kiri-to-linux/ 301
-/blog/why-i-kept-sublime/ /blog/i-ported-kiri-to-linux/ 301
-/blog/why-i-kept-sublime.md /blog/i-ported-kiri-to-linux.md 301
-/blog/i-ported-kiri-and-kept-sublime /blog/i-ported-kiri-to-linux/ 301
-/blog/i-ported-kiri-and-kept-sublime/ /blog/i-ported-kiri-to-linux/ 301
+/blog/i-ported-kiri-to-linux /blog/ported-kiri-to-linux/ 301
+/blog/i-ported-kiri-to-linux/ /blog/ported-kiri-to-linux/ 301
+/blog/i-ported-kiri-to-linux.md /blog/ported-kiri-to-linux.md 301
+/blog/why-i-kept-sublime /blog/ported-kiri-to-linux/ 301
+/blog/why-i-kept-sublime/ /blog/ported-kiri-to-linux/ 301
+/blog/why-i-kept-sublime.md /blog/ported-kiri-to-linux.md 301
+/blog/i-ported-kiri-and-kept-sublime /blog/ported-kiri-to-linux/ 301
+/blog/i-ported-kiri-and-kept-sublime/ /blog/ported-kiri-to-linux/ 301
+/blog/i-ported-kiri-and-kept-sublime.md /blog/ported-kiri-to-linux.md 301
