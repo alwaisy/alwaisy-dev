@@ -12,9 +12,11 @@ export type Props = {
     description?: string;
     image?: ImageInput | undefined;
     pageType?: 'website' | 'article';
+    /** Set on blog posts: adds article dates, structured data and the Markdown copy. */
+    article?: { headline: string; published: Date; modified?: Date; tags?: string[]; markdown: string };
 };
 
-const { description = '', pageType = 'website' } = Astro.props;
+const { description = '', pageType = 'website', article } = Astro.props;
 const title = [Astro.props.title, siteConfig.title].filter(Boolean).join(' | ');
 const image = Astro.props.image ?? siteConfig.image;
 let resolvedImage: { src: string; alt?: string } | undefined;
@@ -53,6 +55,23 @@ function formatCanonicalURL(url: string | URL) {
     // otherwise, canonical URL always has a trailing slash
     return path.replace(/\/?$/, hasQueryParams ? '' : '/');
 }
+
+const pageURL = formatCanonicalURL(canonicalURL);
+const posting = article && {
+    '@type': 'BlogPosting',
+    '@id': `${pageURL}#article`,
+    mainEntityOfPage: pageURL,
+    url: pageURL,
+    headline: article.headline,
+    description,
+    image: resolvedImage?.src,
+    datePublished: article.published.toISOString(),
+    dateModified: (article.modified ?? article.published).toISOString(),
+    keywords: article.tags?.join(', '),
+    inLanguage: 'en',
+    author: { '@id': 'https://alwaisy.dev/#person' },
+    publisher: { '@id': 'https://alwaisy.dev/#organization' }
+};
 ---
 
 <!-- High Priority Global Metadata -->
@@ -126,6 +145,16 @@ function formatCanonicalURL(url: string | URL) {
 {resolvedImage?.src && <meta property="og:image" content={resolvedImage.src} />}
 {resolvedImage?.alt && <meta property="og:image:alt" content={resolvedImage.alt} />}
 
+{
+    article && (
+        <>
+            <meta property="article:published_time" content={article.published.toISOString()} />
+            <meta property="article:modified_time" content={(article.modified ?? article.published).toISOString()} />
+            <link rel="alternate" type="text/markdown" href={article.markdown} title="Markdown" />
+        </>
+    )
+}
+
 <!-- X/Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:url" content={formatCanonicalURL(canonicalURL)} />
@@ -158,7 +187,7 @@ function formatCanonicalURL(url: string | URL) {
                 url: 'https://alwaisy.dev',
                 jobTitle: 'Software Engineer & Founder Journalist',
                 description: siteConfig.description,
-                image: resolvedImage?.src || 'https://alwaisy.dev/media/avatar.png',
+                image: 'https://alwaisy.dev/media/avatar.png',
                 sameAs: [
                     'https://linkedin.com/in/alwaisy',
                     'https://github.com/alwaisy',
@@ -196,8 +225,9 @@ function formatCanonicalURL(url: string | URL) {
                     'https://github.com/alwaisy',
                     'https://x.com/alvaisy'
                 ]
-            }
+            },
+            ...(posting ? [posting] : [])
         ]
-    })}
+    }).replaceAll('<', '\\u003c')}
 />
 

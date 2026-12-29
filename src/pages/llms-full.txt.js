@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import siteConfig from '../data/site-config.ts';
+import { toPlainMarkdown } from '../utils/agent-utils.ts';
 import { sortItemsByDateDesc } from '../utils/data-utils.ts';
 
 
@@ -29,7 +30,7 @@ export async function GET(context) {
         content += `URL: ${url}\n`;
         content += `Date: ${post.data.publishDate.toISOString().split('T')[0]}\n\n`;
         // Use post.body to get the raw markdown content
-        content += `${post.body || 'Content not available in raw format.'}\n\n`;
+        content += `${toPlainMarkdown(post.body || '', siteConfig.website) || 'Content not available in raw format.'}\n\n`;
         content += `---\n\n`;
     }
     

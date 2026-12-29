@@ -19,7 +19,7 @@ export async function GET(context) {
     content += `- **Tech Stack Decisions for Solo Devs:** Practical architectural tradeoffs for solo builders across Vue/Nuxt, Astro, Node.js, Cloudflare Workers, BullMQ, and LLM orchestration.\n`;
     content += `- **Author & Editorial Contact:** Queries about Awais Alwaisy, his projects (Fewwords, Agent Cache, SLAP), tech background, or submitting a solo founder story for editorial coverage.\n\n`;
     content += `How an agent should consume this site:\n`;
-    content += `- Request \`Accept: text/markdown\` on any route (including \`/\`) for clean, LLM-ready Markdown responses.\n`;
+    content += `- Each article has a plain Markdown copy at \`/blog/<slug>.md\`, linked below.\n`;
     content += `- Fetch \`/llms.txt\` for this high-level index and use-case map.\n`;
     content += `- Fetch \`/llms-full.txt\` for the concatenated archive of full articles.\n\n`;
 
@@ -29,7 +29,7 @@ export async function GET(context) {
     
     for (const post of posts) {
         const url = new URL(`/blog/${post.id}/`, context.site || siteConfig.website).toString();
-        content += `- [${post.data.title}](${url}): ${post.data.excerpt}\n`;
+        content += `- [${post.data.title}](${url}) ([Markdown](${url.replace(/\/$/, '.md')})): ${post.data.excerpt}\n`;
     }
     
     return new Response(content, {

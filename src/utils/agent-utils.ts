@@ -59,3 +59,18 @@ export function withAgentDiscoveryLinkHeaders(headers: Headers): Headers {
     );
     return headers;
 }
+
+/** A post's source as plain Markdown: MDX imports and our components mean nothing to a reader of it. */
+export function toPlainMarkdown(body: string, site: string): string {
+    return body
+        .replace(/^import \w+ from '[^']+\.astro';\n/gm, '')
+        .replace(/<GitHubLink href="([^"]+)">([^<]*)<\/GitHubLink>/g, '[$2]($1)')
+        .replace(
+            /<GitHubRepoCard owner="([^"]+)" repo="([^"]+)"(?: description="([^"]*)")? \/>/g,
+            (_, owner, repo, description) =>
+                `[${owner}/${repo}](https://github.com/${owner}/${repo})${description ? `: ${description}` : ''}`
+        )
+        .replace(/<\/?mark>/g, '')
+        .replace(/\]\(\/(media|blog)\//g, `](${site}/$1/`)
+        .trim();
+}

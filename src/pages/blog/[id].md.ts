@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import siteConfig from '../../data/site-config';
+import { toPlainMarkdown } from '../../utils/agent-utils';
 
 export const prerender = true;
 
@@ -28,7 +29,7 @@ export async function GET({ props }: { props: Props }) {
         content += `\n> ${post.data.excerpt}\n`;
     }
     content += `\n---\n\n`;
-    content += `${post.body || ''}\n`;
+    content += `${toPlainMarkdown(post.body || '', siteConfig.website)}\n`;
 
     return new Response(content, {
         headers: {
